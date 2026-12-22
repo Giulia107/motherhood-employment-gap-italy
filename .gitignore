@@ -1,0 +1,10 @@
+# Istat microdata are not redistributed (see data/README.md)
+data/*.txt
+data/*.zip
+data/RCFL_*/
+# Stata / Python by-products
+output/stata_log.txt
+output/stata_figures/
+__pycache__/
+.venv/
+.DS_Store

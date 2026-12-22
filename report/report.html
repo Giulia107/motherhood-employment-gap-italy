@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The motherhood employment gap in Italy</title>
+<style>
+  @page { size: A4; margin: 20mm 19mm 20mm 19mm; }
+  body { font-family: "Source Serif 4", "Georgia", "DejaVu Serif", serif; font-size: 10.6pt; line-height: 1.5; color: #1d1d1f; }
+  h1 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 21pt; line-height: 1.2; margin: 0 0 8px; color: #10233f; }
+  h2 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13.5pt; color: #10233f; margin: 22px 0 6px; break-after: avoid; }
+  h3 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11pt; color: #10233f; margin: 14px 0 4px; break-after: avoid; }
+  p { margin: 0 0 8px; text-align: justify; hyphens: auto; }
+  .subtitle { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11pt; color: #444; margin-bottom: 4px; }
+  .meta { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9pt; color: #666; border-bottom: 2px solid #10233f; padding-bottom: 10px; margin-bottom: 14px; }
+  .summary { background: #f2f5f9; border-left: 4px solid #257de0; padding: 10px 14px 4px; margin: 10px 0 14px; }
+  .summary h2 { margin-top: 0; }
+  ul { margin: 4px 0 8px 18px; padding: 0; } li { margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.8pt; margin: 6px 0 4px; break-inside: avoid; }
+  th { text-align: left; border-bottom: 1.5px solid #10233f; padding: 4px 6px; font-weight: 600; color: #10233f; }
+  td { border-bottom: 1px solid #dde2e8; padding: 3.5px 6px; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.hi td { background: #fff4ec; }
+  .caption { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.6pt; color: #555; margin: 2px 0 12px; }
+  figure { margin: 10px 0 12px; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; }
+  figcaption { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.6pt; color: #555; text-align: left; margin-top: 3px; }
+  .pb { break-before: page; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #f2f2f2; padding: 0 3px; }
+  .small { font-size: 9pt; color: #444; }
+  .eq { text-align: center; font-family: "DejaVu Serif", serif; font-size: 10.2pt; margin: 6px 0 10px; }
+</style>
+</head>
+<body>
+
+<h1>The motherhood employment gap in Italy</h1>
+<div class="subtitle">How young children shape women's — and men's — employment and working hours</div>
+<div class="meta">Giulia Testa &nbsp;·&nbsp; Revised version of a project for EC360 Econometrics, John Cabot University (December 2024)<br>
+Data: Istat Labour Force Survey, Q4 2024 &nbsp;·&nbsp; Code (Stata and Python): <code>github.com/Giulia107/motherhood-employment-gap-italy</code></div>
+
+<div class="summary">
+<h2>Executive summary</h2>
+<p>Italy has one of the lowest female employment rates in the European Union, and the gap opens up around motherhood. Using the Istat Labour Force Survey for the fourth quarter of 2024, this study estimates how much young children change the probability of employment and the working hours of 22,860 adults aged 25–49 living with a partner or as heads of household.</p>
+<ul>
+<li><b>A large and gendered penalty.</b> All else equal, a child aged 0–2 lowers a woman's probability of being employed by <b>12.6 percentage points</b>; the effect shrinks as the youngest child grows (5.6 points at 3–5, 4.2 at 6–14) and rises steeply with a third child (a further 16.9 points). For men every child coefficient is close to zero and statistically insignificant.</li>
+<li><b>Mothers who stay in work work less.</b> Employed mothers are 9–13 points more likely to work part-time and work 1.4–2.6 fewer hours a week than comparable women without children. The result survives a Heckman correction for selection into work.</li>
+<li><b>Education changes the picture.</b> For women with a degree, the penalty of having a child under 6 is about two-thirds smaller (interaction +11.7 points). Without a degree, mothers of young children in the South have an employment rate of only 13–38%.</li>
+<li><b>Policy implication.</b> The penalty is concentrated in the first years of a child's life and among less-educated women, which points to affordable early childcare (0–3) and incentives for fathers to share care as the most targeted levers.</li>
+</ul>
+</div>
+
+<h2>1. Motivation</h2>
+<p>In 2024 Italy's female employment rate remained among the lowest in the EU, and the difference between women and men widens sharply in the years of childbearing. Understanding how much of the gap is linked to children, at what age of the child it is largest, and which women are most affected, matters for the design of parental leave, childcare and tax policy. The literature describes a "motherhood penalty": women's labour supply and earnings fall after the birth of a child while men's do not (Budig and England, 2001; Kleven, Landais and Søgaard, 2019). This project measures that penalty in Italy with recent official microdata, separating the <i>extensive margin</i> (whether a woman works) from the <i>intensive margin</i> (how much she works once employed).</p>
+
+<h2>2. Data</h2>
+<p>The analysis uses the public-use microdata file (mIcro.STAT) of the <b>Istat Labour Force Survey</b> (Rilevazione sulle forze di lavoro, RCFL) for the fourth quarter of 2024. The survey is the official source for Italian employment statistics: it interviews a large sample of households every quarter and provides grossing-up weights so that estimates represent the resident population. The file contains 124,827 individuals in 61,128 households, and is freely downloadable from the Istat website.</p>
+<p>Because the survey records every member of the household and their relationship to the reference person, it is possible to count the children living with each adult and classify them by age. The <b>analysis sample</b> includes all adults aged 25–49 who are the household's reference person or the spouse/partner of the reference person (so that the children counted are their own): <b>22,860 people — 12,230 women and 10,630 men — in 15,907 households</b>. Children are sons and daughters of the reference person or of the partner, classified by the survey's age classes (0–2, 3–5, 6–10, 11–14, 15 and over).</p>
+
+<table>
+<tr><th>Variable</th><th>Definition</th></tr>
+<tr><td>Employed</td><td>ILO definition of employment (worked at least one hour in the reference week, or temporarily absent from a job)</td></tr>
+<tr><td>Part-time</td><td>Works part-time in the main job (employed only)</td></tr>
+<tr><td>Weekly hours</td><td>Usual weekly hours in the main job; released in classes (e.g. 31–40), coded at the class mid-point</td></tr>
+<tr><td>Youngest child</td><td>Age class of the youngest child under 15 living in the household: none, 0–2, 3–5, 6–14</td></tr>
+<tr><td>Number of children</td><td>Children under 15 in the household: one, two, three or more</td></tr>
+<tr><td>Controls</td><td>Age class (5-year), education (three ISCED levels), married, lives with a partner, older child (15+) at home, foreign citizen, region (20 fixed effects)</td></tr>
+<tr><td>Grandparent in household</td><td>A parent or parent-in-law of the reference person lives in the household (used as exclusion restriction in Section 6)</td></tr>
+</table>
+<div class="caption">Table 1. Main variables. All statistics use the survey weights.</div>
+
+<p>In the sample, 66.6% of women and 90.4% of men are employed. 59% of the women live with at least one child under 15 and 14% with a child aged 0–2; 32% hold a tertiary degree, against 21% of the men.</p>
+
+<h2>3. Descriptive evidence</h2>
+<p>Figure 1 shows the raw pattern that motivates the study. Among women without children under 15, 73% are employed. The rate falls to 65% when the youngest child is 6–14, 62% when the youngest is 3–5 and 56% when the youngest is a baby or toddler. For men the pattern is reversed: fathers are, if anything, <i>more</i> likely to work (92%) than men without children (89%). The number of children matters too: the employment rate of women falls from 65% with one child under 15 to 61% with two and to 38% with three or more, while for men it stays around 91–92%.</p>
+<figure><img src="../output/figures/fig1_employment_by_youngest.png" style="width:90%">
+<figcaption>Figure 1. Employment rate of adults aged 25–49 by age of the youngest child under 15 (weighted). Istat RCFL, Q4 2024.</figcaption></figure>
+<p>Part-time work follows the same gendered pattern: 30.5% of employed women work part-time, against 4.7% of employed men, and the share rises from 24% for women without children to 31–39% for mothers. Among women working part-time, 22% say the main reason is caring for children or other relatives, and 36% would have preferred a full-time job.</p>
+<p>These raw differences could partly reflect other characteristics — mothers of young children are younger, and education and region are strongly related both to fertility and to employment. The next section controls for them.</p>
+
+<h2 class="pb">4. Extensive margin: the probability of employment</h2>
+<h3>4.1 Model</h3>
+<p>The main specification is a linear probability model (LPM), estimated separately for women and men:</p>
+<div class="eq">Employed<sub>i</sub> = α + Σ<sub>k</sub> β<sub>k</sub> Youngest<sub>ik</sub> + γ<sub>1</sub> TwoKids<sub>i</sub> + γ<sub>2</sub> ThreePlus<sub>i</sub> + X<sub>i</sub>′δ + μ<sub>age</sub> + μ<sub>educ</sub> + μ<sub>region</sub> + ε<sub>i</sub></div>
+<p>where <i>Youngest<sub>k</sub></i> are dummies for the age of the youngest child (0–2, 3–5, 6–14; the reference group is no child under 15), <i>TwoKids</i> and <i>ThreePlus</i> capture the number of children, and <i>X</i> contains the controls in Table 1. The LPM coefficients are directly readable as changes in the probability of employment, in percentage points. Estimates use the survey weights, and standard errors are clustered by household, because partners in the same household share unobserved circumstances. A weighted probit model with average marginal effects is reported as a robustness check.</p>
+
+<h3>4.2 Results</h3>
+<table>
+<tr><th>Variable</th><th class="n">Women: LPM</th><th class="n">Women: probit AME</th><th class="n">Men: LPM</th></tr>
+<tr class="hi"><td>Youngest child 0–2</td><td class="n">−12.6*** (1.6)</td><td class="n">−12.9*** (1.7)</td><td class="n">+0.2 (1.1)</td></tr>
+<tr class="hi"><td>Youngest child 3–5</td><td class="n">−5.6*** (1.8)</td><td class="n">−6.0*** (1.7)</td><td class="n">+0.3 (1.1)</td></tr>
+<tr class="hi"><td>Youngest child 6–14</td><td class="n">−4.2*** (1.3)</td><td class="n">−4.4*** (1.2)</td><td class="n">+0.5 (1.0)</td></tr>
+<tr><td>Two children under 15 (vs one)</td><td class="n">−3.2** (1.3)</td><td class="n">−2.7** (1.3)</td><td class="n">−1.2 (1.0)</td></tr>
+<tr class="hi"><td>Three or more (vs one)</td><td class="n">−16.9*** (2.6)</td><td class="n">−16.2*** (2.8)</td><td class="n">+1.5 (1.5)</td></tr>
+<tr><td>Child aged 15+ at home</td><td class="n">−4.2*** (1.4)</td><td class="n"></td><td class="n">+1.0 (1.0)</td></tr>
+<tr><td>Married</td><td class="n">−6.7*** (1.2)</td><td class="n"></td><td class="n">+4.0*** (0.8)</td></tr>
+<tr><td>Upper-secondary education (vs lower)</td><td class="n">+20.9*** (1.3)</td><td class="n"></td><td class="n">+6.6*** (0.9)</td></tr>
+<tr><td>Tertiary education (vs lower)</td><td class="n">+36.8*** (1.4)</td><td class="n"></td><td class="n">+8.9*** (1.0)</td></tr>
+<tr><td>Foreign citizen</td><td class="n">−15.9*** (1.5)</td><td class="n"></td><td class="n">−3.0*** (1.1)</td></tr>
+<tr><td>Observations · R²</td><td class="n">12,230 · 0.24</td><td class="n">12,230</td><td class="n">10,630 · 0.09</td></tr>
+</table>
+<div class="caption">Table 2. Effect on the probability of being employed, in percentage points (standard errors in brackets, clustered by household). All models also include age-class and region fixed effects, partner, and grandparent in the household. *** p &lt; 0.01, ** p &lt; 0.05.</div>
+
+<figure><img src="../output/figures/fig2_lpm_coefficients.png" style="width:90%">
+<figcaption>Figure 2. LPM coefficients on the child variables with 95% confidence intervals, women and men.</figcaption></figure>
+
+<p>Controlling for age, education, region, marital status and citizenship, the penalty is still large and clearly gendered. A child aged 0–2 lowers a woman's probability of employment by 12.6 percentage points — about 17% of the employment rate of comparable women without children. The penalty becomes smaller as the youngest child grows (5.6 points at age 3–5 and 4.2 at 6–14), but does not disappear: it is still present when the youngest child is in school. A second child adds 3 points; a third child adds a further 17 points, the largest single effect in the model. The probit average marginal effects are almost identical to the LPM coefficients, so the conclusions do not depend on the linear functional form.</p>
+<p>For men, none of the child coefficients is statistically different from zero, and all are smaller than 1.5 points in absolute value. Marriage is associated with <i>higher</i> employment for men (+4.0 points) and <i>lower</i> employment for women (−6.7 points), a sign of the traditional division of paid and unpaid work. Education is by far the strongest predictor of women's employment: a degree raises the probability of working by 37 points compared with lower-secondary education.</p>
+
+<h2>5. Who bears the penalty? Education and region</h2>
+<p>To test whether the penalty differs across groups, the women's model is extended with interactions between having a child under 6 and (i) a tertiary degree and (ii) living in the South.</p>
+<table>
+<tr><th>Variable</th><th class="n">Coefficient (pp)</th><th class="n">Std. error</th><th class="n">p-value</th></tr>
+<tr><td>Youngest child 0–2</td><td class="n">−18.5</td><td class="n">2.2</td><td class="n">&lt; 0.001</td></tr>
+<tr><td>Youngest child 3–5</td><td class="n">−10.9</td><td class="n">2.3</td><td class="n">&lt; 0.001</td></tr>
+<tr class="hi"><td>Child under 6 × tertiary education</td><td class="n">+11.7</td><td class="n">2.2</td><td class="n">&lt; 0.001</td></tr>
+<tr><td>Child under 6 × South</td><td class="n">+3.7</td><td class="n">2.3</td><td class="n">0.10</td></tr>
+</table>
+<div class="caption">Table 3. Women's employment LPM with interactions (same controls as Table 2). The first two rows refer to women without a degree in the Centre-North.</div>
+<p>The penalty is concentrated among women without a degree: for them a child aged 0–2 lowers the probability of employment by 18.5 points, while for graduates the effect is about 7 points (−18.5 + 11.7). The interaction with the South is small and not significant: the South has much <i>lower</i> employment for all women, with or without children, but the additional penalty from a young child is similar to the Centre-North. Figure 3 shows the raw rates behind this result. A less-educated mother of a child under 6 in the South has an employment rate of just 13%, against 85% for a graduate mother in the Centre-North.</p>
+<figure><img src="../output/figures/fig3_heterogeneity.png" style="width:94%">
+<figcaption>Figure 3. Employment rate of women aged 25–49 with and without a child under 6, by education and macro-area (weighted).</figcaption></figure>
+
+<h2 class="pb">6. Intensive margin: part-time and hours</h2>
+<p>The second question is whether mothers who stay in employment reduce their working time. For the 8,204 employed women, the same specification is estimated with two outcomes: working part-time (LPM) and usual weekly hours (OLS on class mid-points, 7,903 women with hours available).</p>
+<table>
+<tr><th>Variable</th><th class="n">Part-time (pp)</th><th class="n">Weekly hours: OLS</th><th class="n">Weekly hours: Heckman</th></tr>
+<tr><td>Youngest child 0–2</td><td class="n">+8.8*** (2.2)</td><td class="n">−1.4*** (0.4)</td><td class="n">−1.6*** (0.5)</td></tr>
+<tr><td>Youngest child 3–5</td><td class="n">+13.2*** (2.4)</td><td class="n">−2.6*** (0.5)</td><td class="n">−2.4*** (0.4)</td></tr>
+<tr><td>Youngest child 6–14</td><td class="n">+10.6*** (1.7)</td><td class="n">−1.7*** (0.3)</td><td class="n">−1.7*** (0.3)</td></tr>
+<tr><td>Two children under 15 (vs one)</td><td class="n">+3.3* (1.9)</td><td class="n">−0.6* (0.4)</td><td class="n">−1.1*** (0.3)</td></tr>
+<tr><td>Three or more (vs one)</td><td class="n">+2.6 (4.6)</td><td class="n">−1.0 (0.9)</td><td class="n">−1.8** (0.8)</td></tr>
+<tr><td>Inverse Mills ratio (λ)</td><td class="n"></td><td class="n"></td><td class="n">1.8 (1.8)</td></tr>
+</table>
+<div class="caption">Table 4. Employed women. Part-time and OLS models are weighted with household-clustered standard errors; the Heckman two-step model is unweighted (Stata does not allow weights with the two-step estimator). *** p &lt; 0.01, ** p &lt; 0.05, * p &lt; 0.1.</div>
+<p>Employed mothers are 9–13 percentage points more likely to work part-time than comparable women without children — a large effect relative to the 24% part-time rate of women without children — and work 1.4 to 2.6 fewer hours per week. The effect on hours is largest when the youngest child is of pre-school age (3–5), when many mothers return to work but on reduced schedules.</p>
+<p><b>Selection correction.</b> Hours are only observed for women who work, and Section 4 showed that mothers are less likely to work. If the mothers who stay in work differ from those who leave (for example, if they have a stronger attachment to the labour market), OLS on workers alone could be biased. A Heckman (1979) two-step model corrects for this by modelling the decision to work jointly with hours. The exclusion restriction is the presence of a grandparent in the household, who can provide informal childcare and so affect the decision to work but is assumed not to affect hours once employed. The Heckman estimates are very close to OLS, and the selection term λ is not significant (ρ = 0.21). This suggests that selection into work does not drive the hours result. The exclusion restriction is weak (only 2% of households include a grandparent; z = −1.8 in the selection equation), so this check relies partly on the model's functional form and should be read as supporting evidence rather than proof.</p>
+
+<h2>7. Policy implications</h2>
+<ul>
+<li><b>Early childcare (0–3).</b> The penalty is largest when the youngest child is under 3, and is concentrated among women without a degree, who are less able to afford private childcare. Expanding affordable nursery places (asili nido), especially in the South where coverage is lowest, targets exactly the group and the age at which mothers leave work.</li>
+<li><b>Sharing care with fathers.</b> Men's employment does not respond to children at all. Longer, well-paid and non-transferable paternity leave — as in the Nordic countries — would help redistribute care and reduce the signal to employers that only mothers interrupt their careers.</li>
+<li><b>Flexibility without penalty.</b> Part-time keeps many mothers in work, but 36% of women in part-time would prefer a full-time job. Policies that make it easier to move back to full-time (and flexible full-time arrangements such as remote work) can recover hours without pushing women out.</li>
+<li><b>Large families.</b> The very large effect of a third child (−17 points) suggests that support for larger families should be tied to services (childcare, school time) rather than to cash transfers alone.</li>
+</ul>
+
+<h2>8. Limitations</h2>
+<ul>
+<li><b>Correlation, not causation.</b> Fertility is a choice. Women with a weaker attachment to the labour market may be more likely to have children, so part of the gap may reflect selection into motherhood rather than the effect of children. A causal estimate would require panel data around the birth of the first child (an event-study design) or a natural experiment such as twin births.</li>
+<li><b>Cross-section.</b> The data are a single quarter; following the same women over time would show how the penalty evolves after each birth.</li>
+<li><b>Hours in classes.</b> The public-use file reports usual hours in classes; using mid-points adds measurement error to the hours outcome (an interval regression would be a natural extension).</li>
+<li><b>Household definition.</b> Children are counted only if they live in the same household, and women living with their own parents are excluded. The sample therefore does not cover mothers whose children live elsewhere.</li>
+<li><b>Weak exclusion restriction</b> in the Heckman model, as discussed in Section 6.</li>
+</ul>
+
+<h2>References</h2>
+<p class="small">Budig, M. J. and England, P. (2001). The wage penalty for motherhood. <i>American Sociological Review</i>, 66(2), 204–225.<br>
+Heckman, J. J. (1979). Sample selection bias as a specification error. <i>Econometrica</i>, 47(1), 153–161.<br>
+Istat (2024). <i>Rilevazione sulle forze di lavoro — microdati ad uso pubblico (mIcro.STAT)</i>, IV trimestre 2024. Rome: Istituto Nazionale di Statistica.<br>
+Kleven, H., Landais, C. and Søgaard, J. E. (2019). Children and gender inequality: evidence from Denmark. <i>American Economic Journal: Applied Economics</i>, 11(4), 181–209.</p>
+
+<h2>Appendix: reproducibility</h2>
+<p class="small">Every number in this report is produced by <code>python/analysis.py</code>, and the same analysis is implemented in Stata in <code>stata/motherhood_gap.do</code> (regress with pweights and clustered standard errors, probit with <code>margins</code>, and <code>heckman, twostep</code>). The microdata are not redistributed in the repository; <code>data/README.md</code> explains how to download them free of charge from Istat. This project replaces an earlier version of the coursework, which used a survey whose microdata are not publicly available; it was redesigned around a public dataset so that the analysis can be fully reproduced.</p>
+
+</body>
+</html>

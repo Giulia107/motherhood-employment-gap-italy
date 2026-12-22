@@ -1,0 +1,17 @@
+{
+  "n_total": 22860,
+  "n_women": 12230,
+  "n_men": 10630,
+  "n_households": 15907,
+  "r2_women": 0.2385363889605786,
+  "r2_men": 0.08913832340042582,
+  "pt_women_share_care_reason": 22.358409051081928,
+  "pt_women_involuntary": 36.26402066061838,
+  "n_employed_women": 8204,
+  "n_hours": 7903,
+  "heckman_rho": 0.20505486904728878,
+  "heckman_sigma": 8.80359227881527,
+  "heckman_n": 11929,
+  "heckman_selected": 7903,
+  "grandparent_z_selection": -1.8226234013468119
+}
