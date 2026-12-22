@@ -1,3 +1,4 @@
-# Report HTML sources are documentation, not code: keep them out of GitHub's language stats
-*.html linguist-documentation
-*.do linguist-language=Stata
+# The HTML report source is documentation, not code: leave it out of GitHub's language stats
+*.html linguist-documentation linguist-vendored linguist-detectable=false
+report/** linguist-documentation linguist-detectable=false
+*.do linguist-language=Stata linguist-detectable=true
