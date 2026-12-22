@@ -1,0 +1,3 @@
+# Report HTML sources are documentation, not code: keep them out of GitHub's language stats
+*.html linguist-documentation
+*.do linguist-language=Stata
